@@ -6,6 +6,7 @@ import sys
 import pytest
 from httpx import ASGITransport, AsyncClient
 from starlette.applications import Starlette
+from starlette.middleware import Middleware
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
@@ -41,8 +42,7 @@ def test_set_request_project_path_reset_restores_outer_value():
 
 
 def _build_app(handler):
-    app = Starlette(routes=[Route("/", handler)])
-    app.add_middleware(ProjectContextMiddleware)
+    app = Starlette(routes=[Route("/", handler)], middleware=[Middleware(ProjectContextMiddleware)])
     return app
 
 
