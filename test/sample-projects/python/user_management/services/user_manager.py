@@ -2,8 +2,8 @@
 User management service for handling user operations.
 """
 
-from typing import List, Optional, Dict, Any, Callable
-from datetime import datetime
+from typing import List, Optional, Dict, Callable
+
 import json
 import os
 
