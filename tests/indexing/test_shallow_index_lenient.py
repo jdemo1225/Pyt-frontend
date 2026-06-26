@@ -38,4 +38,4 @@ def test_wildcard_all_unchanged(temp_manager):
 
 
 def test_non_string_returns_empty(temp_manager):
-    assert temp_manager.find_files(None) == []  # type: ignore[arg-type]
+    assert temp_manager.find_files(None) == []

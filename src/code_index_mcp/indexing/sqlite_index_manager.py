@@ -106,7 +106,8 @@ class SQLiteIndexManager:
                 )
             except SQLiteSchemaMismatchError:
                 logger.warning("Schema mismatch detected; recreating database")
-                self.store.clear()  # type: ignore[union-attr]
+                if self.store:
+                    self.store.clear()
                 stats = self.index_builder.build_index(
                     max_workers=max_workers,
                     timeout=timeout,
